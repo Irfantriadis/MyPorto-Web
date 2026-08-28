@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Irfan Triadi Saputra, S.Tr.Kom - AI Engineer</title>
+    <!-- Favicon (logo tab) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2311131a'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='52' font-weight='bold' text-anchor='middle' fill='%23d4a853'%3EI%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- RESET & VARIABLES (DARK DEFAULT) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #11131a;
+            --bg-card: #181b24;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a8abb8;
+            --gold: #d4a853;
+            --gold-dim: rgba(212, 168, 83, 0.12);
+            --gold-glow: rgba(212, 168, 83, 0.25);
+            --border-gold: rgba(212, 168, 83, 0.25);
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --font: 'Inter', sans-serif;
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ----- LIGHT MODE OVERRIDES ----- */
+        body.light-mode {
+            --bg-primary: #f4f6fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --text-primary: #1a1a1e;
+            --text-secondary: #4a4a52;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --gold-dim: rgba(212, 168, 83, 0.20);
+            --gold-glow: rgba(212, 168, 83, 0.35);
+            --border-gold: rgba(212, 168, 83, 0.5);
+        }
+
+        body.light-mode .exp-card,
+        body.light-mode .skill-card,
+        body.light-mode .pub-card,
+        body.light-mode .award-card,
+        body.light-mode .org-card,
+        body.light-mode .project-card {
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode header {
+            background: rgba(244, 246, 250, 0.85);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode .research-highlight {
+            background: var(--bg-card);
+            border-left-color: var(--gold);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 25px;
+            width: 100%;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px 0 22px 0;
+            border-radius: 4px;
+            transition: background var(--transition);
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .section-title span {
+            color: var(--gold);
+        }
+
+        /* ----- REVEAL ANIMATION (Scroll) ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- NAVIGASI ----- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 14px 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: background var(--transition), border var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            align-items: center;
+        }
+        .nav-links a {
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        #themeToggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.3s, color 0.3s;
+            padding: 4px 8px;
+            border-radius: 50px;
+            background: var(--bg-secondary);
+            line-height: 1;
+        }
+        #themeToggle:hover {
+            color: var(--gold);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* ----- HERO ----- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: background var(--transition);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            background: var(--gold-dim);
+            transition: all var(--transition);
+        }
+
+        .hero-text .name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hero-text .name-row h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            min-height: 4.5rem;
+            margin: 0;
+        }
+        .hero-text .name-row h1 .highlight {
+            color: var(--gold);
+            position: relative;
+            border-right: 3px solid var(--gold);
+            padding-right: 4px;
+            animation: blinkCursor 0.9s step-end infinite;
+        }
+        @keyframes blinkCursor {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .hero-text .sub-headline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 400;
+        }
+        .hero-text .sub-headline strong {
+            color: var(--text-primary);
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 20px 0 28px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #0a0a0f;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 30px var(--gold-glow);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-gold);
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .btn-secondary:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .hero-avatar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .avatar-box {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #222634, #0a0a0f);
+            border: 2px solid var(--border-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 30px 60px var(--shadow-color);
+            transition: all var(--transition);
+        }
+        body.light-mode .avatar-box {
+            background: linear-gradient(145deg, #d0d4dc, #f4f6fa);
+        }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .research-highlight {
+            margin-top: 24px;
+            background: var(--bg-secondary);
+            padding: 16px 22px;
+            border-radius: 16px;
+            border-left: 4px solid var(--gold);
+            max-width: 480px;
+            transition: all var(--transition);
+        }
+        .research-highlight small {
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+        .research-highlight p {
+            margin: 4px 0 0 0 !important;
+            font-size: 0.95rem !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* ----- ABOUT (TEXT JUSTIFY) ----- */
+        #about {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+            transition: background var(--transition);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+            transition: color var(--transition);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .about-text p strong {
+            color: var(--text-primary);
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .stat-item {
+            background: var(--bg-primary);
+            padding: 22px 16px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+        }
+        .stat-item:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        .stat-item .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .stat-item .label {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ----- EDUCATION ----- */
+        #education {
+            padding: 100px 0;
+            background: var(--bg-primary);
+            transition: background var(--transition);
+        }
+
+        /* ----- EXPERIENCE / SKILLS / PUBLICATIONS / PROJECTS / AWARDS ----- */
+        #experience,
+        #skills,
+        #publications,
+        #projects,
+        #awards,
+        #organization,
+        #contact {
+            padding: 100px 0;
+            transition: background var(--transition);
+        }
+        #skills,
+        #awards {
+            background: var(--bg-secondary);
+        }
+
+        .timeline {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .exp-card {
+            background: var(--bg-secondary);
+            padding: 26px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .exp-card:hover {
+            border-color: var(--border-gold);
+            transform: translateX(8px) scale(1.005);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .exp-left .company {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+        .exp-left .date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .exp-left .location {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .exp-right .role {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .exp-right .desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .exp-right .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .exp-right .tags span {
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            padding: 2px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: var(--gold);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .exp-right .tags span:hover {
+            background: var(--gold);
+            color: #0a0a0f;
+            transform: scale(1.05);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .skill-card {
+            background: var(--bg-primary);
+            padding: 24px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+            text-align: center;
+            cursor: default;
+        }
+        .skill-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .skill-card i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            transition: transform 0.3s;
+        }
+        .skill-card:hover i {
+            transform: scale(1.2) rotate(4deg);
+        }
+        .skill-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        .pub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .pub-card {
+            background: var(--bg-secondary);
+            padding: 22px 26px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+        }
+        .pub-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        .pub-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--gold);
+        }
+        .pub-card .journal {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 4px 0 6px 0;
+        }
+        .pub-card .journal i {
+            color: var(--gold);
+            margin-right: 4px;
+        }
+        .pub-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ----- PROJECTS (BaikMu) ----- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .project-card {
+            background: var(--bg-secondary);
+            padding: 28px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s;
+            grid-column: span 2;
+        }
+        .project-card:hover {
+            transform: translateX(8px) scale(1.01);
+            border-color: var(--border-gold);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .project-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .project-card h3 i {
+            font-size: 1.8rem;
+        }
+        .project-card .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 4px 0 12px 0;
+        }
+        .project-card .desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .project-card .tags span {
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* ----- AWARDS ----- */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .award-card {
+            background: var(--bg-primary);
+            padding: 22px 26px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s;
+        }
+        .award-card:hover {
+            transform: translateX(8px) scale(1.01);
+            border-color: var(--border-gold);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        .award-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .award-card .issuer {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+        .award-card .desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .org-card {
+            background: var(--bg-secondary);
+            padding: 30px 34px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        .org-card:hover {
+            border-color: var(--border-gold);
+            transform: scale(1.01) translateY(-4px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .org-card h3 {
+            font-size: 1.4rem;
+        }
+        .org-card h3 span {
+            color: var(--gold);
+        }
+        .org-card .org-meta {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ----- CONTACT ----- */
+        #contact {
+            background: var(--bg-secondary);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .contact-info-card {
+            background: var(--bg-primary);
+            padding: 30px 24px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+        }
+        .contact-info-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .contact-info-card i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: block;
+        }
+        .contact-info-card a {
+            font-weight: 600;
+            transition: color 0.3s;
+            word-break: break-all;
+        }
+        .contact-info-card a:hover {
+            color: var(--gold);
+        }
+        .contact-info-card .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            display: block;
+        }
+        .contact-social-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .contact-social-row a {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        .contact-social-row a:hover {
+            color: var(--gold);
+            transform: translateY(-6px) scale(1.2);
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+        footer .socials {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        footer .socials a {
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+        footer .socials a:hover {
+            color: var(--gold);
+            transform: translateY(-4px) scale(1.2);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 100%;
+            }
+            .research-highlight {
+                margin-left: auto;
+                margin-right: auto;
+                text-align: left;
+                max-width: 100%;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .gold-line {
+                margin: 10px auto 22px auto;
+            }
+            .hero-text .name-row {
+                justify-content: center;
+            }
+            .hero-text .name-row h1 {
+                font-size: 2.8rem;
+                min-height: 3.8rem;
+            }
+            .avatar-box {
+                width: 220px;
+                height: 220px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .about-text p {
+                text-align: justify;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .exp-card {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pub-grid,
+            .awards-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .pub-card[style*="grid-column: span 2;"] {
+                grid-column: 1 !important;
+            }
+            .project-card {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-primary);
+                padding: 30px 25px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                gap: 20px;
+                transition: background var(--transition);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero-text .name-row h1 {
+                font-size: 2.2rem;
+                min-height: 3rem;
+            }
+            .hero-text .sub-headline {
+                font-size: 1rem;
+            }
+            .hero-text p {
+                font-size: 0.95rem;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.85rem;
+            }
+
+            .avatar-box {
+                width: 180px;
+                height: 180px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .stat-item .number {
+                font-size: 1.4rem;
+            }
+            .stat-item .label {
+                font-size: 0.7rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .skill-card {
+                padding: 18px 12px;
+            }
+            .skill-card i {
+                font-size: 1.8rem;
+            }
+            .skill-card h4 {
+                font-size: 0.85rem;
+            }
+
+            .exp-card {
+                padding: 18px 20px;
+            }
+            .exp-left .company {
+                font-size: 1rem;
+            }
+            .exp-right .role {
+                font-size: 1rem;
+            }
+            .exp-right .desc {
+                font-size: 0.9rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .contact-info-card {
+                padding: 20px 16px;
+            }
+
+            .org-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+                padding: 20px;
+            }
+            .org-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .research-highlight {
+                padding: 14px 16px;
+            }
+            .research-highlight p {
+                font-size: 0.85rem !important;
+            }
+
+            footer .socials {
+                gap: 16px;
+            }
+            footer .socials a {
+                font-size: 1.2rem;
+            }
+
+            .project-card h3 {
+                font-size: 1.3rem;
+            }
+            .project-card .desc {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-text .name-row h1 {
+                font-size: 1.8rem;
+                min-height: 2.6rem;
+            }
+            .avatar-box {
+                width: 140px;
+                height: 140px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-item {
+                padding: 14px 10px;
+            }
+            .stat-item .number {
+                font-size: 1.2rem;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 18px;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .exp-card {
+                padding: 14px 16px;
+            }
+            .gold-line {
+                width: 40px;
+            }
+            .project-card {
+                padding: 20px;
+            }
+            .project-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><span>◆</span> Irfan</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#education">Pendidikan</a></li>
+                    <li><a href="#experience">Pengalaman</a></li>
+                    <li><a href="#publications">Publikasi</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#awards">Penghargaan</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="themeToggle" aria-label="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="nav-toggle" id="navToggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="badge"><i class="fas fa-brain"></i> AI Engineer · Guest Lecturer · Media Manager</div>
+                    <div class="name-row">
+                        <h1>
+                            <span class="highlight" id="typingText"></span>
+                        </h1>
+                    </div>
+                    <div class="sub-headline">
+                        <strong>AI Engineer</strong> · Guest Lecturer (Universitas Harkat Negeri) · Manager (WargaTech)
+                    </div>
+                    <p>
+                        Menggabungkan kecerdasan buatan, pengajaran, dan manajemen media digital untuk
+                        menciptakan dampak di dunia akademik, riset, dan industri kreatif.
+                    </p>
+
+                    <div class="research-highlight">
+                        <small><i class="fas fa-flask"></i> Riset BRIN 2026-2028</small>
+                        <p><strong>JOB AI</strong> — Transformasi Rekrutmen dengan Simulasi Wawancara Cerdas Berbasis AI untuk Kesiapan Karier Fresh Graduate.</p>
+                    </div>
+
+                    <div class="btn-group" style="margin-top: 20px;">
+                        <a href="#experience" class="btn-primary">
+                            <i class="fas fa-briefcase"></i> Lihat Pengalaman
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            <i class="fas fa-paper-plane"></i> Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-avatar">
+                    <div class="avatar-box">
+                        <img src="https://media.licdn.com/dms/image/v2/D5603AQF3b29vG6z7wQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728880303101?e=1789603200&v=beta&t=aMgf41vgrbWVZssl4NPgvEieT00vXkGNa_777zS5Vhw"
+                             alt="Foto Irfan Triadi Saputra" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="about">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Tentang <span>Saya</span></h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Saya adalah <strong>AI Engineer</strong>, <strong>Dosen Praktisi</strong>,
+                        <strong>Peneliti</strong>, dan <strong>Manager Media Platform</strong>.
+                        Saat ini mengabdi sebagai Guest Lecturer di Universitas Harkat Negeri dan
+                        mengelola platform media <strong>WargaTech</strong> dengan audiens digital
+                        yang luas.
+                    </p>
+                    <p>
+                        Saya lulus dari <strong>Politeknik Harapan Bersama</strong> pada Oktober 2024
+                        dengan gelar <strong>Sarjana Terapan Teknik Informatika (S.Tr.Kom)</strong>
+                        dan meraih predikat <strong>Mahasiswa Terbaik Prodi Teknik Informatika Tahun 2022</strong>.
+                        Skripsi saya mengembangkan <strong>BaikMu: Self Care</strong>, aplikasi kesehatan mental
+                        berbasis AI untuk Gen Z yang mendeteksi emosi, memberikan sapaan personal,
+                        menyediakan chatbot, serta rekomendasi treatment dan tes kesehatan mental.
+                    </p>
+                    <p>
+                        Di dunia riset, saya sedang menjalankan proyek <strong>JOB AI</strong> yang
+                        didanai BRIN selama 2 tahun untuk merevolusi simulasi wawancara kerja berbasis AI.
+                        Saya juga berpengalaman sebagai Back-End AI Developer di Pharos Group,
+                        Asisten Dosen Big Data, serta <strong>Assistant Pakar Teknis</strong> di
+                        Politeknik Negeri Malang (Okt–Des 2025).
+                    </p>
+                    <p>
+                        Di sisi media, WargaTech memiliki <strong>49.400+ pengikut Instagram</strong>
+                        dengan 1000+ postingan. Saya sukses menjalin kerja sama sebagai
+                        <strong>media partner Denny Siregar</strong> untuk film <em>Tanah Runtuh</em>,
+                        sedang berproses dengan Indofest, serta berbagai endorse platform terkemuka.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item reveal">
+                        <div class="number">5+</div>
+                        <div class="label">Publikasi Ilmiah</div>
+                    </div>
+                    <div class="stat-item reveal">
+                        <div class="number">49.4K</div>
+                        <div class="label">Followers IG (WargaTech)</div>
+                    </div>
+                    <div class="stat-item reveal">
+                        <div class="number">14K</div>
+                        <div class="label">Followers IG Personal (irfantriadis_)</div>
+                    </div>
+                    <div class="stat-item reveal">
+                        <div class="number">1000+</div>
+                        <div class="label">Konten Digital</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section id="education">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Riwayat <span>Pendidikan</span></h2>
+            <div class="timeline">
+                <div class="exp-card reveal" style="border-left: 4px solid var(--gold);">
+                    <div class="exp-left">
+                        <div class="company">Politeknik Harapan Bersama</div>
+                        <div class="date">Lulus Oktober 2024</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Tegal, Indonesia</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Sarjana Terapan Teknik Informatika (S.Tr.Kom)</div>
+                        <div class="desc">
+                            <strong>Mahasiswa Terbaik Prodi Teknik Informatika Tahun 2022.</strong>
+                            IPK: <strong>3.89</strong> (dari 4.00). Skripsi: <strong>BaikMu: Self Care</strong> — Aplikasi Kesehatan Mental Berbasis AI untuk Gen Z.
+                        </div>
+                        <div class="tags"><span>Teknik Informatika</span><span>S.Tr.Kom</span><span>IPK 3.89</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">SMA Negeri 2 Pemalang</div>
+                        <div class="date">Lulus 2019</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Pemalang, Indonesia</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Jurusan Ilmu Pengetahuan Sosial (IPS)</div>
+                        <div class="desc">Lulus dengan predikat baik dan aktif dalam berbagai kegiatan organisasi serta kepemimpinan di sekolah.</div>
+                        <div class="tags"><span>IPS</span><span>SMA</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="experience">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Pengalaman <span>Profesional</span></h2>
+            <div class="timeline">
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">Universitas Harkat Negeri</div>
+                        <div class="date">Nov 2024 - Saat ini · 1 thn 10 bln</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Tegal, Indonesia</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Guest Lecturer</div>
+                        <div class="desc">Dosen Praktisi untuk program Sarjana Terapan Teknik Informatika dan Sains Data.</div>
+                        <div class="tags"><span>Pendidikan</span><span>AI</span><span>Data Science</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal" style="border-left: 4px solid var(--gold);">
+                    <div class="exp-left">
+                        <div class="company">WargaTech (Platform Media)</div>
+                        <div class="date">Saat ini</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Indonesia (Remote)</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Manager Platform Media</div>
+                        <div class="desc">
+                            Mengelola 49.400+ IG, 1000+ postingan. Media partner Denny Siregar (Tanah Runtuh), proses kolaborasi dengan Indofest, serta endorse berbagai platform.
+                        </div>
+                        <div class="tags"><span>Media Partner</span><span>Endorse</span><span>Strategi Konten</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">POLITEKNIK HARAPAN BERSAMA</div>
+                        <div class="date">Okt 2024 - Nov 2025 · 1 thn 2 bln</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Tegal, Indonesia (Jarak Jauh)</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Dosen Praktisi - S.Tr. Teknik Informatika</div>
+                        <div class="desc">Mengampu Algoritma dan Struktur Data 1.</div>
+                        <div class="tags"><span>Data Mining</span><span>Data Process</span><span>Algoritma</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">POLITEKNIK HARAPAN BERSAMA</div>
+                        <div class="date">Mar 2024 - Okt 2024 · 8 bln</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Indonesia (Di lokasi)</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Assistant Lecturer - Big Data</div>
+                        <div class="desc">Asisten dosen untuk kelas Reguler Semester 6 dan RPL.</div>
+                        <div class="tags"><span>Yolo</span><span>Object Detection</span><span>Big Data</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">PT. Inti Utama Solusindo (Pharos Group)</div>
+                        <div class="date">Agu 2023 - Des 2023 · 5 bln</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Jakarta Selatan</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Back-End AI Developer (Magang)</div>
+                        <div class="desc">Pengembangan sistem backend berbasis AI.</div>
+                        <div class="tags"><span>Back-End</span><span>AI</span><span>API</span></div>
+                    </div>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-left">
+                        <div class="company">Politeknik Negeri Malang</div>
+                        <div class="date">Okt 2025 - Des 2025</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Malang, Indonesia</div>
+                    </div>
+                    <div class="exp-right">
+                        <div class="role">Assistant Pakar Teknis</div>
+                        <div class="desc">Asisten pakar teknis untuk pengembangan Board Game <strong>"Do It Start a Business"</strong>.</div>
+                        <div class="tags"><span>Board Game</span><span>Teknis</span><span>Inovasi</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="skills">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Keahlian <span>Utama</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card reveal"><i class="fas fa-robot"></i><h4>Artificial Intelligence</h4><p>ML, Deep Learning, NLP</p></div>
+                <div class="skill-card reveal"><i class="fas fa-database"></i><h4>Data Mining & Big Data</h4><p>Analisis, preprocessing</p></div>
+                <div class="skill-card reveal"><i class="fas fa-eye"></i><h4>Computer Vision</h4><p>YOLO, Object Detection</p></div>
+                <div class="skill-card reveal"><i class="fas fa-code"></i><h4>Back-End Development</h4><p>API, Python, Database</p></div>
+                <div class="skill-card reveal"><i class="fas fa-chalkboard-teacher"></i><h4>Pengajaran & Akademik</h4><p>Kurikulum, penelitian</p></div>
+                <div class="skill-card reveal"><i class="fas fa-hashtag"></i><h4>Media Digital & Konten</h4><p>Strategi konten, growth</p></div>
+                <div class="skill-card reveal"><i class="fas fa-handshake"></i><h4>Public Relations</h4><p>Media partner, endorse</p></div>
+                <div class="skill-card reveal"><i class="fas fa-users"></i><h4>Kolaborasi & Organisasi</h4><p>FORTI, project leadership</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLIKASI -->
+    <section id="publications">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Publikasi <span>Ilmiah</span></h2>
+            <div class="pub-grid">
+                <div class="pub-card reveal"><h4>TEACHER SELF-EFFICACY AS A PREDICTOR...</h4><div class="journal"><i class="fas fa-book-open"></i> JIITUJ · 3 Jun 2026</div><p>Studi adopsi pembelajaran digital oleh guru.</p></div>
+                <div class="pub-card reveal"><h4>Si-Mosque: Instrumen Pelaporan Keuangan Masjid</h4><div class="journal"><i class="fas fa-book-open"></i> Sainteks · 2 Okt 2023</div><p>Akuntabilitas dan good mosque governance.</p></div>
+                <div class="pub-card reveal"><h4>APLIKASI QUESTION ANSWER SEBAGAI MEDIA PEMBELAJARAN</h4><div class="journal"><i class="fas fa-book-open"></i> Jurnal Masyarakat Mandiri · 13 Apr 2023</div><p>Media interaktif untuk Akuntansi.</p></div>
+                <div class="pub-card reveal"><h4>Cerita Novel</h4><div class="journal"><i class="fas fa-book-open"></i> Wattpad · 25 Sep 2020</div><p>Karya fiksi kreatif.</p></div>
+                <div class="pub-card reveal" style="grid-column: span 2;"><h4>Multiplayer Online Game for Distance Learning</h4><div class="journal"><i class="fas fa-book-open"></i> COMMUNITY EMPOWERMENT</div><p>Game untuk TK IT Khairunnisa.</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://scholar.google.com/citations?user=o_g0JN4AAAAJ&hl=id" target="_blank" class="btn-secondary" style="border-color: var(--gold);">
+                    <i class="fas fa-graduation-cap"></i> Lihat semua publikasi di Google Scholar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYEK UNGGULAN: BaikMu: Self Care -->
+    <section id="projects">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Proyek <span>Unggulan</span></h2>
+            <div class="project-grid">
+                <div class="project-card reveal">
+                    <h3><i class="fas fa-heart" style="color: #ff6b8a;"></i> BaikMu: Self Care</h3>
+                    <div class="subtitle">Aplikasi Kesehatan Mental Berbasis AI untuk Gen Z · Skripsi S.Tr.Kom</div>
+                    <div class="desc">
+                        <strong>BaikMu</strong> adalah aplikasi kesehatan mental yang dirancang khusus untuk Generasi Z.
+                        Menggunakan kecerdasan buatan untuk mendeteksi emosi pengguna melalui analisis teks dan pola interaksi.
+                        Aplikasi ini memberikan <strong>sapaan personal</strong> yang sesuai dengan suasana hati,
+                        menyediakan <strong>chatbot</strong> sebagai teman curhat, serta membantu menemukan
+                        <strong>treatment terdekat</strong> (klinik/psikolog) berdasarkan lokasi.
+                        Dilengkapi dengan <strong>tes kesehatan mental</strong> yang dapat diakses kapan saja
+                        untuk memantau kondisi psikologis secara mandiri.
+                    </div>
+                    <div class="tags">
+                        <span>AI</span><span>NLP</span><span>Chatbot</span><span>Mental Health</span>
+                        <span>Flutter</span><span>Firebase</span><span>Gen Z</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENGHARGAAN -->
+    <section id="awards">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Penghargaan & <span>Prestasi</span></h2>
+            <div class="awards-grid">
+                <div class="award-card reveal">
+                    <h4>🏆 Mahasiswa Terbaik Prodi Teknik Informatika</h4>
+                    <div class="issuer">Politeknik Harapan Bersama · 2022</div>
+                    <div class="desc">Meraih predikat mahasiswa terbaik di Program Studi Teknik Informatika atas prestasi akademik dan kontribusi di bidang riset & organisasi.</div>
+                </div>
+                <div class="award-card reveal"><h4>🏅 Peraih Insentif PKM DIKTI VOKASI 2023</h4><div class="issuer">Kemendikbudristek · Mei 2023</div><div class="desc">Aplikasi Virtual Assistant BaikMu: Self Care.</div></div>
+                <div class="award-card reveal"><h4>🏅 Peraih Insentif PKM DIKTI VOKASI 2021</h4><div class="issuer">Kemendikbudristek · 2021</div><div class="desc">Game "Class Child Education" untuk TK IT Khairunnisa.</div></div>
+                <div class="award-card reveal"><h4>🥉 Juara 3 Vocation of The Champions</h4><div class="issuer">Universitas Sebelas Maret · 2021</div><div class="desc">Aplikasi PEKEN untuk UMKM busana tradisional Tegal.</div></div>
+                <div class="award-card reveal"><h4>🎯 Finalis Ke-7 National Youth Competition</h4><div class="issuer">Universitas Brawijaya · 2021</div><div class="desc">Karya tulis ilmiah tingkat nasional.</div></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://linkedin.com/in/irfantriadisaputra" target="_blank" class="btn-secondary" style="border-color: var(--gold);">
+                    <i class="fab fa-linkedin-in"></i> Lihat penghargaan lengkap di LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANISASI -->
+    <section id="organization">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Organisasi <span>& Kepemimpinan</span></h2>
+            <div class="org-card reveal">
+                <div>
+                    <h3>FORTI <span>(Forum Riset Teknologi Informasi)</span></h3>
+                    <div class="org-meta"><i class="fas fa-users"></i> Politeknik Harapan Bersama</div>
+                </div>
+                <div>
+                    <span style="background: var(--gold-dim); padding: 6px 18px; border-radius: 50px; border: 1px solid var(--border-gold); color: var(--gold); font-weight: 600;">
+                        <i class="fas fa-crown"></i> Pendiri & Ketua (2021 - 2023)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="contact">
+        <div class="container">
+            <div class="gold-line"></div>
+            <h2 class="section-title">Hubungi <span>Saya</span></h2>
+            <div class="contact-grid">
+                <div class="contact-info-card reveal">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:irfants1710@gmail.com">irfants1710@gmail.com</a>
+                    <span class="label">Email</span>
+                </div>
+                <div class="contact-info-card reveal">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:082324282477">0823-2428-2477</a>
+                    <span class="label">Telepon</span>
+                </div>
+                <div class="contact-info-card reveal">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Pemalang, Jawa Tengah</span>
+                    <span class="label">Lokasi</span>
+                </div>
+            </div>
+
+            <div class="contact-social-row">
+                <a href="https://linkedin.com/in/irfantriadisaputra" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://instagram.com/irfantriadis_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://scholar.google.com/citations?user=o_g0JN4AAAAJ&hl=id" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/Irfantriadis/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <p style="text-align:center; margin-top: 16px; color: var(--text-secondary); font-size:0.9rem;">
+                <i class="fas fa-check-circle" style="color:var(--gold);"></i> 14.000+ Followers di Instagram Personal
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://linkedin.com/in/irfantriadisaputra" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://instagram.com/irfantriadis_" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://scholar.google.com/citations?user=o_g0JN4AAAAJ&hl=id" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/Irfantriadis/" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2026 <span style="color: var(--gold);">Irfan Triadi Saputra, S.Tr.Kom</span>. Dibangun dengan <i class="fas fa-heart" style="color: var(--gold);"></i> untuk riset, pendidikan & media.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ----- 1. TYPING EFFECT (dengan gelar) -----
+        document.addEventListener('DOMContentLoaded', function() {
+            const text = "Irfan Triadi Saputra, S.Tr.Kom";
+            const target = document.getElementById('typingText');
+            let index = 0;
+
+            function typeEffect() {
+                if (index <= text.length) {
+                    target.textContent = text.substring(0, index);
+                    index++;
+                    setTimeout(typeEffect, 100);
+                }
+            }
+            typeEffect();
+        });
+
+        // ----- 2. SCROLL REVEAL -----
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -30px 0px'
+            });
+            reveals.forEach(el => observer.observe(el));
+        });
+
+        // ----- 3. DARK / LIGHT MODE -----
+        const toggleBtn = document.getElementById('themeToggle');
+        const icon = toggleBtn.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // ----- 4. MOBILE NAV -----
+        const toggleMobile = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        toggleMobile.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            toggleMobile.innerHTML = navLinks.classList.contains('open') ?
+                '<i class="fas fa-times"></i>' :
+                '<i class="fas fa-bars"></i>';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                toggleMobile.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // ----- 5. NAVBAR SHADOW -----
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+        });
+    </script>
+
+</body>
+</html>
