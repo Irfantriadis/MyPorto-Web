@@ -849,6 +849,14 @@
             font-size: 1.05rem;
             color: var(--gold);
             letter-spacing: 0.5px;
+            display: inline;
+        }
+        .phone-number-revealed a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        .phone-number-revealed a:hover {
+            text-decoration: underline;
         }
 
         .phone-reveal-btn {
@@ -1759,9 +1767,7 @@
                     <i class="fas fa-phone-alt"></i>
                     <div class="phone-wrapper">
                         <span class="phone-number-masked" id="phoneMasked">••••-••••-••••</span>
-                        <span class="phone-number-revealed" id="phoneRevealed" style="display:none;">
-                            <a href="tel:082324282477" style="color: var(--gold);">0823-2428-2477</a>
-                        </span>
+                        <span class="phone-number-revealed" id="phoneRevealed"></span>
                         <button class="phone-reveal-btn" id="phoneRevealBtn" title="Klik untuk melihat nomor">
                             <i class="fas fa-eye"></i>
                         </button>
@@ -1822,6 +1828,10 @@
 
     <!-- JAVASCRIPT -->
     <script>
+        // ===== PHONE NUMBER (hidden from HTML) =====
+        const PHONE_NUMBER = '0823-2428-2477';
+        const PHONE_LINK = 'tel:082324282477';
+
         // ===== TRANSLATIONS =====
         const translations = {
             id: {
@@ -2112,12 +2122,10 @@
 
         // ===== SET LANGUAGE =====
         function setLanguage(lang) {
-            // Update active button
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
 
-            // Update all data-i18n elements (plain text)
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[lang] && translations[lang][key] !== undefined) {
@@ -2125,7 +2133,6 @@
                 }
             });
 
-            // Update all data-i18n-html elements (HTML)
             document.querySelectorAll('[data-i18n-html]').forEach(el => {
                 const key = el.getAttribute('data-i18n-html');
                 if (translations[lang] && translations[lang][key] !== undefined) {
@@ -2133,7 +2140,6 @@
                 }
             });
 
-            // Update placeholders (for input)
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
                 if (translations[lang] && translations[lang][key] !== undefined) {
@@ -2144,7 +2150,6 @@
             localStorage.setItem('lang', lang);
         }
 
-        // ===== LANGUAGE TOGGLE EVENT =====
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 const lang = this.dataset.lang;
@@ -2152,7 +2157,6 @@
             });
         });
 
-        // ===== RESTORE LANGUAGE =====
         const savedLang = localStorage.getItem('lang') || 'id';
         setLanguage(savedLang);
 
@@ -2235,10 +2239,9 @@
             header.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
         });
 
-        // ===== PHONE REVEAL SYSTEM =====
+        // ===== PHONE REVEAL SYSTEM (SECURE) =====
         (function() {
             const CORRECT_PASSWORD = 'akusayangveni';
-
             const modal = document.getElementById('phoneModal');
             const revealBtn = document.getElementById('phoneRevealBtn');
             const maskedEl = document.getElementById('phoneMasked');
@@ -2252,9 +2255,11 @@
 
             let isRevealed = false;
 
+            // Check session
             if (sessionStorage.getItem('phoneRevealed') === 'true') {
                 isRevealed = true;
                 maskedEl.style.display = 'none';
+                revealedEl.innerHTML = `<a href="${PHONE_LINK}">${PHONE_NUMBER}</a>`;
                 revealedEl.style.display = 'inline';
                 revealBtn.classList.add('revealed');
                 revealBtn.innerHTML = '<i class="fas fa-check"></i>';
@@ -2277,7 +2282,6 @@
             }
 
             cancelBtn.addEventListener('click', closeModal);
-
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) closeModal();
             });
@@ -2302,6 +2306,7 @@
                 if (input === CORRECT_PASSWORD) {
                     isRevealed = true;
                     maskedEl.style.display = 'none';
+                    revealedEl.innerHTML = `<a href="${PHONE_LINK}">${PHONE_NUMBER}</a>`;
                     revealedEl.style.display = 'inline';
                     revealBtn.classList.add('revealed');
                     revealBtn.innerHTML = '<i class="fas fa-check"></i>';
@@ -2329,6 +2334,7 @@
                 }
             });
 
+            // Shake keyframes
             const styleSheet = document.createElement('style');
             styleSheet.textContent = `
                         @keyframes shake {
